@@ -1,0 +1,7 @@
+[submodule "workspaces-images"]
+	path = workspaces-images
+	url = https://github.com/kasmtech/workspaces-images
+[submodule "DMMGamePlayerFastLauncher"]
+	path = DMMGamePlayerFastLauncher
+	url = https://github.com/fa0311/DMMGamePlayerFastLauncher
+	branch = develop-v6

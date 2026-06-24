@@ -1,0 +1,20 @@
+services:
+  dgpfl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dgpfl
+    ports:
+      - "6951:6901"
+    environment: 
+      - VNC_PW=password # user: kasm_user
+    shm_size: "2gb"
+    volumes:
+      - games:/home/kasm-user/games
+      - wine:/home/kasm-user/.wine
+      - profile:/home/kasm-user/.dmmgameplayerfastlauncher
+
+volumes:
+  games:
+  wine:
+  profile:
