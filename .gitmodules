@@ -4,4 +4,4 @@
 [submodule "DMMGamePlayerFastLauncher"]
 	path = DMMGamePlayerFastLauncher
 	url = https://github.com/fa0311/DMMGamePlayerFastLauncher
-	branch = develop-v6
+	branch = master
