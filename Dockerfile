@@ -42,7 +42,10 @@ COPY ./DMMGamePlayerFastLauncher/requirements.cli.txt /tmp/requirements.cli.txt
 RUN python3 -m pip install --no-cache-dir -r /tmp/requirements.cli.txt
 COPY ./DMMGamePlayerFastLauncher/DMMGamePlayerFastLauncher /opt/dgpfl
 
-### Desktop launchers (copied to ~/Desktop on startup by kasm profile sync)
+COPY ./bin/dgp /usr/local/bin/dgp
+RUN chmod +x /usr/local/bin/dgp
+
+### Desktop launcher (copied to the home directory on startup by kasm profile sync)
 COPY ./launch/ $HOME/Desktop/
 RUN chmod +x $HOME/Desktop/*.sh $HOME/Desktop/*.desktop
 

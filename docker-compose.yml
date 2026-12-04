@@ -12,9 +12,9 @@ services:
     volumes:
       - games:/home/kasm-user/games
       - wine:/home/kasm-user/.wine
-      - profile:/home/kasm-user/.dmmgameplayerfastlauncher
+      - data:/home/kasm-user/.dmmgameplayerfastlauncher
 
 volumes:
   games:
   wine:
-  profile:
+  data:
