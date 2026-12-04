@@ -1,8 +1,0 @@
-# The games to keep installed. "DMM GAMES" on the desktop makes the container match this file.
-directory: ~/games
-games:
-  - product_id: mementomori
-  # - product_id: shinonex
-  #   agree_to_terms: true   # declares that you have read its terms of use and agree to them
-  # - product_id: <adult game>
-  #   game_type: ACL         # GCL when omitted

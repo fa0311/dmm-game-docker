@@ -12,27 +12,22 @@ docker compose up -d --build
 ```
 
 1. `https://localhost:6951` を開き、ユーザー `kasm_user`、パスワード `password`（`docker-compose.yml` の `VNC_PW`）でログインします。
-2. デスクトップの **DMM GAMES** を実行します。初回はブラウザーが開くので、DMM にログインしてください。
-3. `games.yml` に書いたゲームがインストールされ、ゲームごとのランチャーがデスクトップにできます。
+2. デスクトップの **Install DMM game** を実行し、ゲームの product_id（例：`mementomori`）を入力します。初回はブラウザーが開くので、DMM にログインしてください。
+3. ゲームがマイゲームに追加されてインストールされ、そのゲームのランチャーがデスクトップにできます。利用規約に未同意のゲームは、規約が表示されて同意するか尋ねられます。
 4. ランチャーを実行すると、最新版に更新してから Wine で起動します。
 
-## ゲームを選ぶ
+## CLI
 
-インストールしておくゲームは `games.yml` に書きます。書き換えたら、もう一度 **DMM GAMES** を実行してください。
+コンテナーの中では、[DMMGamePlayerFastLauncher の CLI](https://github.com/fa0311/DMMGamePlayerFastLauncher/blob/master/docs/CLI.md) を `dgp` として使えます。product_id を調べるときや、成人向けのゲームを入れるときはこちらを使ってください。
 
-```yaml
-directory: ~/games
-games:
-  - product_id: mementomori
-  - product_id: shinonex
-    agree_to_terms: true   # 利用規約を読み、同意していることの宣言
+```sh
+dgp search メメントモリ
+dgp add mementomori
+dgp install mementomori
+dgp update mementomori
+dgp launch mementomori
+dgp list
 ```
-
-- マイゲームに無いゲームは追加されます。
-- 利用規約に未同意のゲームは、規約が表示されて同意するか尋ねられます。`agree_to_terms: true` と書いておけば尋ねられません。
-- `games.yml` から消しても、アンインストールはされません。
-
-書式の詳細は [CLI の説明](https://github.com/fa0311/DMMGamePlayerFastLauncher/blob/master/docs/CLI.md) を見てください。コンテナーの中では `dgp apply ~/games.yml`、`dgp launch <product_id>`、`dgp list` として使えます。
 
 ## 保存されるもの
 

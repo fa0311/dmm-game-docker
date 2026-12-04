@@ -45,10 +45,9 @@ COPY ./DMMGamePlayerFastLauncher/DMMGamePlayerFastLauncher /opt/dgpfl
 COPY ./bin/dgp /usr/local/bin/dgp
 RUN chmod +x /usr/local/bin/dgp
 
-### Desktop launcher and the default list of games (copied to the home directory on startup by kasm profile sync)
+### Desktop launcher (copied to the home directory on startup by kasm profile sync)
 COPY ./launch/ $HOME/Desktop/
 RUN chmod +x $HOME/Desktop/*.sh $HOME/Desktop/*.desktop
-COPY ./games.yml $HOME/games.yml
 
 #ADD ./src/common/scripts $STARTUPDIR
 RUN $STARTUPDIR/set_user_permission.sh $HOME

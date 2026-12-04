@@ -1,8 +1,8 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=DMM GAMES
-Comment=Install and update the games of games.yml
+Name=Install DMM game
+Comment=Install a game of DMM GAMES
 Exec=/home/kasm-user/Desktop/dmm-games.sh
 Terminal=true
 Categories=Game;

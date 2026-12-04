@@ -1,12 +1,14 @@
 #!/bin/bash
-# Make the installed games match ~/games.yml, then put a launcher of each game on the desktop.
+# Install a game and put its launcher on the desktop.
 set -euo pipefail
 
-dgp apply "$HOME/games.yml"
+read -rp "Product ID of the game to install (e.g. mementomori): " product_id
 
-for product_id in $(dgp list); do
-  launcher="$HOME/Desktop/$product_id.desktop"
-  cat > "$launcher" <<DESKTOP
+dgp add "$product_id"
+dgp install "$product_id"
+
+launcher="$HOME/Desktop/$product_id.desktop"
+cat > "$launcher" <<DESKTOP
 [Desktop Entry]
 Version=1.0
 Type=Application
@@ -16,7 +18,6 @@ Exec=dgp launch $product_id
 Terminal=true
 Categories=Game;
 DESKTOP
-  chmod +x "$launcher"
-done
+chmod +x "$launcher"
 
 read -rp "Done. Press Enter to close."
