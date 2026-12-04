@@ -1,0 +1,17 @@
+name: build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - run: docker compose build
+      # The CLI the desktop launchers call has to start inside the image
+      - run: docker compose run --rm --no-deps --entrypoint dgp dgpfl --help

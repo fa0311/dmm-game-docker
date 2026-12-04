@@ -10,11 +10,12 @@ services:
       - VNC_PW=password # user: kasm_user
     shm_size: "2gb"
     volumes:
+      - ./games.yml:/home/kasm-user/games.yml:ro
       - games:/home/kasm-user/games
       - wine:/home/kasm-user/.wine
-      - profile:/home/kasm-user/.dmmgameplayerfastlauncher
+      - data:/home/kasm-user/.dmmgameplayerfastlauncher
 
 volumes:
   games:
   wine:
-  profile:
+  data:

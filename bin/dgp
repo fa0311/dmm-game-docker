@@ -1,0 +1,3 @@
+#!/bin/bash
+# DMMGamePlayerFastLauncher CLI: dgp apply <games.yml> | dgp launch <product_id> | dgp list
+exec python3 /opt/dgpfl/cli.py "$@"
