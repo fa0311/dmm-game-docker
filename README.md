@@ -1,5 +1,10 @@
 # dmm-game-docker
 
+> [!WARNING]
+> このリポジトリは廃止しました。Docker イメージは [DMMGamePlayerFastLauncher](https://github.com/fa0311/DMMGamePlayerFastLauncher) に統合されています。今後は [Docker で使う](https://github.com/fa0311/DMMGamePlayerFastLauncher/blob/master/docs/DOCKER.md) を見てください。以前のボリューム（ゲーム・Wine の環境・ログイン）はそのまま使えます。
+>
+> This repository is no longer maintained. The Docker image now lives in [DMMGamePlayerFastLauncher](https://github.com/fa0311/DMMGamePlayerFastLauncher/blob/master/docs/DOCKER.md).
+
 DMM GAMES のゲームを、DMM GAMES PLAYER なしで Docker の中の Wine で動かします。
 ブラウザーから操作できるデスクトップ（[Kasm](https://github.com/kasmtech/workspaces-images)）に、[DMMGamePlayerFastLauncher](https://github.com/fa0311/DMMGamePlayerFastLauncher) の CLI を入れたイメージです。
 
