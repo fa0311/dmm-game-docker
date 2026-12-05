@@ -27,7 +27,11 @@ dgp install mementomori
 dgp update mementomori
 dgp launch mementomori
 dgp list
+dgp uninstall mementomori
+dgp remove mementomori
 ```
+
+`uninstall` はゲームのファイルを消し、`remove` はマイゲームから外します。Wine の代わりに別のコマンドを通して起動するときは、`dgp --launch-prefix "gamemoderun wine" launch mementomori` のように指定します（環境変数 `DGP_LAUNCH_PREFIX` でも指定できます）。
 
 ## 保存されるもの
 

@@ -36,10 +36,12 @@ RUN bash $INST_SCRIPTS/wine/install_wine.sh  && rm -rf $INST_SCRIPTS/wine/
 
 ### Install DMMGamePlayerFastLauncher CLI
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends python3 python3-pip \
+  && apt-get install -y --no-install-recommends python3 \
   && rm -rf /var/lib/apt/lists/*
-COPY ./DMMGamePlayerFastLauncher/requirements.cli.txt /tmp/requirements.cli.txt
-RUN python3 -m pip install --no-cache-dir -r /tmp/requirements.cli.txt
+COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /usr/local/bin/uv
+# The dependencies of cli.py, at the versions of uv.lock, in /opt/dgpfl-deps/.venv
+COPY ./DMMGamePlayerFastLauncher/pyproject.toml ./DMMGamePlayerFastLauncher/uv.lock /opt/dgpfl-deps/
+RUN uv sync --directory /opt/dgpfl-deps --locked --no-default-groups --no-cache --python /usr/bin/python3
 COPY ./DMMGamePlayerFastLauncher/DMMGamePlayerFastLauncher /opt/dgpfl
 
 COPY ./bin/dgp /usr/local/bin/dgp
